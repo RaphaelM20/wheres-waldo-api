@@ -1,0 +1,47 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+model Image {
+  id Int @id @default(autoincrement())
+  url String
+  name String
+  difficulty Difficulty
+  characters Character[]
+  game Game[]
+}
+
+model Character {
+  id Int @id @default(autoincrement())
+  image Image @relation(fields: [imageId], references: [id])
+  imageId Int
+  name String
+  xPosition Float
+  yPosition Float
+  avatar String
+}
+
+model Game {
+  id String @id @default(uuid())
+  image Image @relation(fields: [imageId], references: [id])
+  imageId Int
+  startTime DateTime
+  name String?
+  time Int?
+}
