@@ -35,6 +35,7 @@ model Character {
   xPosition Float
   yPosition Float
   avatar String
+  games GameCharacter[]
 }
 
 model Game {
@@ -44,4 +45,17 @@ model Game {
   startTime DateTime
   name String?
   time Int?
+  lastGuessAt DateTime?
+  characters GameCharacter[]
+}
+
+// The characters a game session must find, chosen server-side at start.
+model GameCharacter {
+  game        Game      @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  gameId      String
+  character   Character @relation(fields: [characterId], references: [id])
+  characterId Int
+  foundAt     DateTime?
+
+  @@id([gameId, characterId])
 }

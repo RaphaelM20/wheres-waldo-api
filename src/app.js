@@ -1,5 +1,4 @@
 const express = require("express");
-const prisma = require("../db/prisma");
 const cors = require("cors");
 const routes = require("./routes");
 
@@ -10,9 +9,17 @@ app.use(express.json());
 app.use("/", routes.game);
 app.use("/", routes.images);
 
-app.listen(3000, (error) => {
+// Express recognises error handlers by their four-argument signature.
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ error: "Internal server error" });
+});
+
+const PORT = process.env.PORT ?? 3000;
+
+app.listen(PORT, (error) => {
   if (error) {
     throw error;
   }
-  console.log("app listening on port 3000!");
+  console.log(`app listening on port ${PORT}!`);
 });
